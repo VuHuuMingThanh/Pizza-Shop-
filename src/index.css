@@ -1,0 +1,338 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --pizza-red: #c0392b;
+  --pizza-red-dark: #96281b;
+  --pizza-yellow: #f39c12;
+  --pizza-cream: #fdf6ec;
+  --pizza-brown: #6d3d14;
+  --text-dark: #1a1a2e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #fff;
+  color: var(--text-dark);
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Playfair Display', serif;
+}
+
+/* Navbar */
+.navbar-pizza {
+  background: linear-gradient(135deg, #1a1a2e 0%, #2d1b0e 100%) !important;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+
+.navbar-brand-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--pizza-yellow) !important;
+  letter-spacing: 1px;
+}
+
+.nav-link-custom {
+  color: rgba(255,255,255,0.85) !important;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-link-custom:hover { color: var(--pizza-yellow) !important; }
+
+.cart-badge {
+  background: var(--pizza-red);
+  font-size: 0.65rem;
+  top: -4px;
+  right: -8px;
+}
+
+/* Hero */
+.hero-section {
+  background: linear-gradient(135deg, #1a1a2e 0%, #2d1b0e 60%, #4a1c03 100%);
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(243,156,18,0.12) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.hero-title {
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.hero-title span {
+  color: var(--pizza-yellow);
+}
+
+.hero-subtitle {
+  font-size: 1.15rem;
+  color: rgba(255,255,255,0.75);
+  max-width: 500px;
+}
+
+.btn-order-now {
+  background: var(--pizza-red);
+  border: none;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 0.8rem 2.2rem;
+  border-radius: 50px;
+  transition: all 0.25s;
+  box-shadow: 0 6px 20px rgba(192,57,43,0.4);
+}
+.btn-order-now:hover {
+  background: var(--pizza-red-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(192,57,43,0.5);
+  color: #fff;
+}
+
+.hero-pizza-emoji {
+  font-size: clamp(6rem, 12vw, 10rem);
+  animation: floatPizza 3s ease-in-out infinite;
+  display: block;
+  text-align: center;
+  filter: drop-shadow(0 20px 40px rgba(243,156,18,0.3));
+}
+
+@keyframes floatPizza {
+  0%, 100% { transform: translateY(0px) rotate(-5deg); }
+  50% { transform: translateY(-18px) rotate(5deg); }
+}
+
+.stat-box {
+  text-align: center;
+  padding: 1rem;
+}
+.stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--pizza-yellow);
+}
+.stat-label {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Section */
+.section-title {
+  font-size: 2.4rem;
+  font-weight: 800;
+  position: relative;
+  display: inline-block;
+}
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: var(--pizza-red);
+  border-radius: 2px;
+}
+
+/* Category filter */
+.category-btn {
+  border-radius: 50px !important;
+  font-weight: 600;
+  padding: 0.45rem 1.3rem;
+  transition: all 0.2s;
+}
+
+/* Pizza Card */
+.pizza-card {
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  transition: all 0.3s;
+  height: 100%;
+}
+.pizza-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.15);
+}
+
+.pizza-emoji-bg {
+  background: linear-gradient(135deg, #fdf6ec, #fdebd0);
+  padding: 2rem;
+  text-align: center;
+  font-size: 5rem;
+  position: relative;
+}
+
+.badge-popular {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--pizza-red);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.3rem 0.7rem;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-new {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #27ae60;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.3rem 0.7rem;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.pizza-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 0.3rem;
+}
+
+.pizza-desc {
+  font-size: 0.85rem;
+  color: #6c757d;
+  line-height: 1.5;
+}
+
+.pizza-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--pizza-red);
+}
+
+.star-rating { color: var(--pizza-yellow); font-size: 0.85rem; }
+
+.btn-add-cart {
+  background: var(--pizza-red);
+  border: none;
+  color: #fff;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 0.5rem 1.2rem;
+  transition: all 0.2s;
+}
+.btn-add-cart:hover {
+  background: var(--pizza-red-dark);
+  transform: scale(1.04);
+  color: #fff;
+}
+
+/* Features */
+.features-section {
+  background: linear-gradient(135deg, #1a1a2e 0%, #2d1b0e 100%);
+}
+
+.feature-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: all 0.3s;
+}
+.feature-card:hover {
+  background: rgba(255,255,255,0.1);
+  transform: translateY(-4px);
+}
+.feature-icon { font-size: 2.8rem; display: block; margin-bottom: 1rem; }
+.feature-title { color: #fff; font-size: 1.05rem; font-weight: 700; }
+.feature-desc { color: rgba(255,255,255,0.6); font-size: 0.88rem; }
+
+/* Cart Offcanvas */
+.cart-item-img { font-size: 2.5rem; }
+.cart-item-name { font-weight: 700; font-size: 0.95rem; }
+.cart-item-price { color: var(--pizza-red); font-weight: 700; }
+
+.qty-btn {
+  width: 28px; height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-total-box {
+  background: var(--pizza-cream);
+  border-radius: 12px;
+  padding: 1.2rem;
+}
+
+/* Toast */
+.custom-toast { border-radius: 12px; }
+
+/* Modal */
+.modal-pizza-header { background: linear-gradient(135deg, #1a1a2e, #2d1b0e); }
+
+/* Testimonials */
+.testimonial-card {
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  border-radius: 16px;
+  padding: 1.8rem;
+  height: 100%;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+.testimonial-avatar { font-size: 2.5rem; }
+.testimonial-name { font-weight: 700; font-size: 0.95rem; }
+
+/* Footer */
+.footer-dark {
+  background: #0d0d1a;
+  color: rgba(255,255,255,0.7);
+}
+
+/* Alert banner */
+.promo-banner {
+  background: linear-gradient(90deg, var(--pizza-red), var(--pizza-yellow));
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+  padding: 0.6rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .hero-section { min-height: 70vh; padding: 3rem 0; }
+  .hero-pizza-emoji { font-size: 5rem; }
+}
